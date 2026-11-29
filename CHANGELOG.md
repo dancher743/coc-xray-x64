@@ -42,6 +42,7 @@ All notable changes to this project will be documented in this file.
 - Fixed improper removal of duplicate inventory cells after `std::unique` in drag-and-drop lists
 - Fixed weapon magazine weight accounting
 - Fixed weapon and item holstering animations restarting if triggered again while already hiding
+- Fixed the code of wound and bleeding speed
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations
