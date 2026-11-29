@@ -37,6 +37,7 @@ All notable changes to this project will be documented in this file.
 - Fixed detector active state holding after it was dropped
 - Fixed broken leaning behavior when trying to lean left and right simultaneously
 - Fixed improper removal of duplicate inventory cells after `std::unique` in drag-and-drop lists
+- Fixed weapon magazine weight accounting
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations

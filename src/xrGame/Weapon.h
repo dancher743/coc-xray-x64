@@ -624,6 +624,7 @@ public:
     float					m_fCurrentCartirdgeDisp;
 
     bool				unlimited_ammo();
+    float				GetMagazineWeight(const xr_vector<CCartridge>& magazine) const;
     IC	bool				can_be_strapped() const
     {
         return m_can_be_strapped;

@@ -1779,6 +1779,26 @@ bool CWeapon::unlimited_ammo()
         m_DefaultCartridge.m_flags.test(CCartridge::cfCanBeUnlimited));
 };
 
+float CWeapon::GetMagazineWeight(const xr_vector<CCartridge>& magazine) const
+{
+    float result = 0.f;
+    LPCSTR last_section = NULL;
+    float last_cartridge_weight = 0.f;
+
+    for (const CCartridge& cartridge : magazine)
+    {
+        LPCSTR section = cartridge.m_ammoSect.c_str();
+        if (section != last_section)
+        {
+            last_section = section;
+            last_cartridge_weight = cartridge.Weight();
+        }
+        result += last_cartridge_weight;
+    }
+
+    return result;
+}
+
 float CWeapon::Weight() const
 {
     float res = CInventoryItemObject::Weight();
@@ -1795,13 +1815,7 @@ float CWeapon::Weight() const
         res += pSettings->r_float(GetSilencerName(), "inv_weight");
     }
 
-    if (iAmmoElapsed)
-    {
-        float w = pSettings->r_float(m_ammoTypes[m_ammoType].c_str(), "inv_weight");
-        float bs = pSettings->r_float(m_ammoTypes[m_ammoType].c_str(), "box_size");
-
-        if (bs > 0) res += w*(iAmmoElapsed / bs);
-    }
+    res += GetMagazineWeight(m_magazine);
     return res;
 }
 

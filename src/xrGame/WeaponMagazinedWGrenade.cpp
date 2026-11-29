@@ -1028,3 +1028,8 @@ int CWeaponMagazinedWGrenade::GetAmmoCount2(u8 ammo2_type) const
 
     return GetAmmoCount_forType(m_ammoTypes2[ammo2_type]);
 }
+
+float CWeaponMagazinedWGrenade::Weight() const
+{
+    return inherited::Weight() + GetMagazineWeight(m_magazine2);
+}

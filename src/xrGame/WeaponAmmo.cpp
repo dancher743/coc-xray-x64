@@ -13,12 +13,14 @@
 
 #define BULLET_MANAGER_SECTION "bullet_manager"
 
-CCartridge::CCartridge() 
+CCartridge::CCartridge()
 {
 	m_flags.assign			(cfTracer | cfRicochet);
 	m_ammoSect = NULL;
+	m_InvShortName = NULL;
 	param_s.Init();
 	bullet_material_idx = u16(-1);
+	m_4to1_tracer = false;
 }
 
 void CCartridge::Load(LPCSTR section, u8 LocalAmmoType) 
@@ -73,8 +75,25 @@ void CCartridge::Load(LPCSTR section, u8 LocalAmmoType)
 	m_InvShortName			= CStringTable().translate( pSettings->r_string(section, "inv_name_short"));
 }
 
-CWeaponAmmo::CWeaponAmmo(void) 
+float CCartridge::Weight() const
 {
+	LPCSTR section = m_ammoSect.c_str();
+	if (!section || !*section)
+		return 0.f;
+
+	float box_size = pSettings->r_float(section, "box_size");
+	if (box_size <= 0.f)
+		return 0.f;
+
+	return pSettings->r_float(section, "inv_weight") / box_size;
+}
+
+CWeaponAmmo::CWeaponAmmo(void)
+{
+	m_4to1_tracer = false;
+	m_boxSize = 0;
+	m_boxCurr = 0;
+	cartridge_param.Init();
 }
 
 CWeaponAmmo::~CWeaponAmmo(void)
@@ -234,10 +253,11 @@ CInventoryItem *CWeaponAmmo::can_make_killing	(const CInventory *inventory) cons
 
 float CWeaponAmmo::Weight() const
 {
+	if (m_boxSize == 0)
+		return 0.f;
+
 	float res = inherited::Weight();
-
-	res *= (float)m_boxCurr/(float)m_boxSize;
-
+	res *= (float)m_boxCurr / (float)m_boxSize;
 	return res;
 }
 
