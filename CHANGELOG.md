@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 - Added inversion of cartridges' order when switching to grenade mode
 - Improved Lua bone lookup safety and added diagnostic logging for invalid or empty bone names
 - Used render-target sampler for wallmark shader
+- Corrected xrCompress progress percentage
 
 ### Fixes
 - Fixed rain sound after reloading a save
