@@ -34,3 +34,4 @@ All notable changes to this project will be documented in this file.
 - Fixed incorrect zoom after attaching 'custom' scope to the weapon
 - Fixed grenade disappearing
 - Fixed detector active state holding after it was dropped
+- Fixed broken leaning behavior when trying to lean left and right simultaneously
