@@ -31,3 +31,4 @@ All notable changes to this project will be documented in this file.
 - Fixed display on HUD of transparent surfaces
 - Fixed incorrect ammotype changing
 - Fixed incorrect zoom after attaching 'custom' scope to the weapon
+- Fixed grenade disappearing
