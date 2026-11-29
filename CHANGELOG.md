@@ -30,3 +30,4 @@ All notable changes to this project will be documented in this file.
 - Fixed set current power to max power if max power is less than current power
 - Fixed display on HUD of transparent surfaces
 - Fixed incorrect ammotype changing
+- Fixed incorrect zoom after attaching 'custom' scope to the weapon
