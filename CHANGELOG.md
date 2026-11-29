@@ -32,3 +32,4 @@ All notable changes to this project will be documented in this file.
 - Fixed incorrect ammotype changing
 - Fixed incorrect zoom after attaching 'custom' scope to the weapon
 - Fixed grenade disappearing
+- Fixed detector active state holding after it was dropped
