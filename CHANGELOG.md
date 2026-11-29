@@ -22,3 +22,4 @@ All notable changes to this project will be documented in this file.
 - Fixed OpenAL source restarting after buffer processing to prevent looping audio issues
 - Fixed uninitialized ALife creature flags
 - Fixed the occasion where the visibility indicator on the HUD was stuck, due to an enemy changing relations
+- Fixed set current power to max power if max power is less than current power
