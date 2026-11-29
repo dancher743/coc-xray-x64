@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 - Removed flickering after game item usage
 - Added inversion of cartridges' order when switching to grenade mode
 - Improved Lua bone lookup safety and added diagnostic logging for invalid or empty bone names
+- Used render-target sampler for wallmark shader
 
 ### Fixes
 - Fixed rain sound after reloading a save
