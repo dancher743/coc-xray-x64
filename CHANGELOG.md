@@ -36,3 +36,6 @@ All notable changes to this project will be documented in this file.
 - Fixed grenade disappearing
 - Fixed detector active state holding after it was dropped
 - Fixed broken leaning behavior when trying to lean left and right simultaneously
+
+### Optimization
+- Optimized particle destruction by avoiding temporary stack allocations
