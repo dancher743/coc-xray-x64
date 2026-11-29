@@ -29,6 +29,8 @@ xr_string to_string					(luabind::object const& o)
 		_gcvt_s( buffer, object_cast<float>(o), 16);
 		return buffer;
 	}
+	if (o.type() == LUA_TFUNCTION)
+		return xr_string("");
 
 	return xr_string("<") + lua_typename(L, o.type()) + ">";
 }

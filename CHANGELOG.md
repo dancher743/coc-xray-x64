@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 - Corrected zooming in/out command handler
 - Removed flickering after game item usage
 - Added inversion of cartridges' order when switching to grenade mode
+- Improved Lua bone lookup safety and added diagnostic logging for invalid or empty bone names
 
 ### Fixes
 - Fixed rain sound after reloading a save
