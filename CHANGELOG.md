@@ -36,6 +36,7 @@ All notable changes to this project will be documented in this file.
 - Fixed grenade disappearing
 - Fixed detector active state holding after it was dropped
 - Fixed broken leaning behavior when trying to lean left and right simultaneously
+- Fixed improper removal of duplicate inventory cells after `std::unique` in drag-and-drop lists
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations
