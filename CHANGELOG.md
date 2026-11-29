@@ -13,6 +13,7 @@ All notable changes to this project will be documented in this file.
 - Corrected the reading of vector from `user.ltx`
 - Corrected zooming in/out command handler
 - Removed flickering after game item usage
+- Added inversion of cartridges' order when switching to grenade mode
 
 ### Fixes
 - Fixed rain sound after reloading a save
