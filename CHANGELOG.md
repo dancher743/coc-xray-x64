@@ -26,3 +26,4 @@ All notable changes to this project will be documented in this file.
 - Fixed the occasion where the visibility indicator on the HUD was stuck, due to an enemy changing relations
 - Fixed set current power to max power if max power is less than current power
 - Fixed display on HUD of transparent surfaces
+- Fixed incorrect ammotype changing
