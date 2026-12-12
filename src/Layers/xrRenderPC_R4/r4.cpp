@@ -476,6 +476,14 @@ void CRender::reset_begin()
     //AVO: let's reload details while changed details options on vid_restart
     if (b_loaded && ((dm_current_size != dm_size) || (ps_r__Detail_density != ps_current_detail_density)))
     {
+        // Details::MT_CALC and HOM::MT_RENDER may still be queued or executing
+        // on the secondary render thread. Wait for that thread, then remove
+        // delegates bound to the old Details object before deleting it.
+        Device.mt_csEnter.Enter();
+        Device.remove_from_seq_parallel(fastdelegate::FastDelegate0<>(Details, &CDetailManager::MT_CALC));
+        Device.remove_from_seq_parallel(fastdelegate::FastDelegate0<>(&HOM, &CHOM::MT_RENDER));
+        m_bDetailsResetMTLock = true;
+
         Details->Unload();
         xr_delete(Details);
     }
@@ -508,10 +516,15 @@ void CRender::reset_end()
 	Target						=	xr_new<CRenderTarget>	();
 
     //AVO: let's reload details while changed details options on vid_restart
-    if (b_loaded && ((dm_current_size != dm_size) || (ps_r__Detail_density != ps_current_detail_density)))
+    if (m_bDetailsResetMTLock)
     {
         Details = xr_new<CDetailManager>();
         Details->Load();
+
+        // The old Details delegates have been removed. Resume the secondary
+        // thread only after the replacement manager is fully initialized.
+        m_bDetailsResetMTLock = false;
+        Device.mt_csEnter.Leave();
     }
     //-AVO
 
@@ -698,7 +711,8 @@ void					CRender::rmNormal			()
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 CRender::CRender()
-:m_bFirstFrameAfterReset(false)
+:m_bFirstFrameAfterReset(false),
+ m_bDetailsResetMTLock(false)
 {
 	init_cacades();
 }

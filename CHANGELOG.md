@@ -44,6 +44,7 @@ All notable changes to this project will be documented in this file.
 - Fixed weapon and item holstering animations restarting if triggered again while already hiding
 - Fixed the code of wound and bleeding speed
 - Fixed mutants stuck running in place (from [xray-monolith](https://github.com/themrdemonized/xray-monolith/) engine)
+- Fixed a crash when applying grass density changes in the DX11 renderer due to unsynchronized background tasks
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations

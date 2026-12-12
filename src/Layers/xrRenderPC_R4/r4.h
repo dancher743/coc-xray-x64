@@ -165,6 +165,7 @@ public:
 
     bool														m_bMakeAsyncSS;
     bool														m_bFirstFrameAfterReset;	// Determines weather the frame is the first after resetting device.
+    bool														m_bDetailsResetMTLock;	// Protects Details recreation from parallel render tasks.
     xr_vector<sun::cascade>										m_sun_cascades;
 
 private:
