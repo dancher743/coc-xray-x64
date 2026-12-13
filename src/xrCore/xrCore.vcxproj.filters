@@ -289,6 +289,9 @@
       <Filter>OS</Filter>
     </ClCompile>
     <ClCompile Include="xrSyncronize.cpp" />
+    <ClCompile Include="x64_version.cpp">
+      <Filter>Kernel</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FTimer.h">
@@ -599,6 +602,9 @@
     </ClInclude>
     <ClInclude Include="xrSyncronize.h" />
     <ClInclude Include="..\build_config_defines.h" />
+    <ClInclude Include="x64_version.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="xrCore.rc">

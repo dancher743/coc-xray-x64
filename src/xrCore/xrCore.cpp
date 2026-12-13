@@ -6,6 +6,7 @@
 #include <mmsystem.h>
 #include <objbase.h>
 #include "xrCore.h"
+#include "x64_version.h"
 
 #pragma comment(lib,"winmm.lib")
 
@@ -23,7 +24,6 @@ extern void Detect();
 };
 
 static u32 init_counter = 0;
-static LPCSTR x64_version = "1.0.0 RC 2";
 
 //extern char g_application_path[256];
 
@@ -87,7 +87,7 @@ void xrCore::_initialize(LPCSTR _ApplicationName, LogCallback cb, BOOL init_fs, 
         InitLog();
 
 		Log("Open X-Ray Call of Chernobyl Edition");
-		Msg("x64 by Dancher (v%s)", x64_version);
+		LogX64Version();
 		Log("");
 
         _initialize_cpu();

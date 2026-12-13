@@ -257,6 +257,9 @@
     </ClCompile>
     <ClCompile Include="os_clipboard.cpp" />
     <ClCompile Include="xrSyncronize.cpp" />
+    <ClCompile Include="x64_version.cpp">
+      <Filter>Kernel</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FTimer.h">
@@ -540,6 +543,9 @@
     </ClInclude>
     <ClInclude Include="os_clipboard.h" />
     <ClInclude Include="xrSyncronize.h" />
+    <ClInclude Include="x64_version.h">
+      <Filter>Kernel</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="xrCore.rc">
