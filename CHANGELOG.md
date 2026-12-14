@@ -10,7 +10,6 @@ All notable changes to this project will be documented in this file.
 - Added engine version logging to `xrCore`
 
 ### Improvements
-- Added border.empty() error workaround (from OGSR by KRodinn)
 - Corrected the reading of vector from `user.ltx`
 - Corrected zooming in/out command handler
 - Removed flickering after game item usage
