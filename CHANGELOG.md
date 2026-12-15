@@ -45,7 +45,6 @@ All notable changes to this project will be documented in this file.
 - Fixed the code of wound and bleeding speed
 - Fixed mutants stuck running in place (from [xray-monolith](https://github.com/themrdemonized/xray-monolith/) engine)
 - Fixed a crash when applying grass density changes in the DX11 renderer due to unsynchronized background tasks
-- Fixed NPCs getting stuck while finishing critically wounded enemies
 - Fixed a sound target resource cleanup issue that could cause missing audio and memory access violations
 
 ### Optimization
