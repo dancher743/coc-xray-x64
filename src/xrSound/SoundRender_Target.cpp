@@ -105,8 +105,10 @@ void	CSoundRender_Target::attach()
 void	CSoundRender_Target::dettach()
 {
 	if (wave)		{
+		IReader* reader = wave;
+		wave = NULL;
 		ov_clear		(&ovf);
-		FS.r_close		(wave);
+		FS.r_close		(reader);
 	}
 }
 
