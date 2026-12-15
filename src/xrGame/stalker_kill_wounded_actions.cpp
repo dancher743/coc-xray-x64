@@ -53,14 +53,19 @@ CInventoryItem *weapon_to_kill(const CAI_Stalker *object)
 
 bool should_process	(CAI_Stalker &object, const CEntityAlive *enemy)
 {
+	ALife::_OBJECT_ID	processor_id = object.agent_manager().enemy().wounded_processor(enemy);
+
+	// The assigned stalker must be allowed to continue after marking the enemy as processed.
+	if (processor_id == object.ID())
+		return			(true);
+
 	if (object.agent_manager().enemy().wounded_processed(enemy))
 		return			(false);
 
-	ALife::_OBJECT_ID	processor_id = object.agent_manager().enemy().wounded_processor(enemy);
-	if ((processor_id != ALife::_OBJECT_ID(-1)) && (processor_id != object.ID()))
+	if (processor_id != ALife::_OBJECT_ID(-1))
 		return			(false);
 
-	return				(true);
+	return			(true);
 }
 
 //////////////////////////////////////////////////////////////////////////
