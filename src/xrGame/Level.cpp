@@ -222,6 +222,11 @@ CLevel::~CLevel()
         StopSaveDemo();
     }
     deinit_compression();
+
+    if (g_pStringContainer)
+        g_pStringContainer->clean();
+
+    Memory.mem_compact();
 }
 
 shared_str CLevel::name() const

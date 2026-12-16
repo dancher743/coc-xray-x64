@@ -184,6 +184,14 @@ void CGamePersistent::Disconnect()
     // stop all played emitters
     ::Sound->stop_emitters();
     m_game_params.m_e_game_type = eGameIDNoGame;
+
+    if (::Render)
+        ::Render->models_Clear(TRUE);
+
+    if (g_pStringContainer)
+        g_pStringContainer->clean();
+
+    Memory.mem_compact();
 }
 
 #include "xr_level_controller.h"

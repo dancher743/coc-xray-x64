@@ -17,6 +17,7 @@ All notable changes to this project will be documented in this file.
 - Improved Lua bone lookup safety and added diagnostic logging for invalid or empty bone names
 - Used render-target sampler for wallmark shader
 - Corrected xrCompress progress percentage
+- Improved memory cleanup on save reload and level transition
 
 ### Fixes
 - Fixed rain sound after reloading a save

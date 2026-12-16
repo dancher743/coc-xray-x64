@@ -27,10 +27,20 @@ const int max_objects_size			= 2*1024;
 const int max_objects_size_in_save	= 8*1024;
 
 extern bool	g_b_ClearGameCaptions;
+#ifdef SPAWN_ANTIFREEZE
+ENGINE_API extern BOOL g_bootComplete;
+#endif
 
 void CLevel::remove_objects	()
 {
 	if (!IsGameTypeSingle()) Msg("CLevel::remove_objects - Start");
+
+#ifdef SPAWN_ANTIFREEZE
+	g_bootComplete = FALSE;
+	if (spawn_events)
+		spawn_events->queue.clear();
+#endif
+
 	BOOL						b_stored = psDeviceFlags.test(rsDisableObjectsAsCrows);
 	
 	int loop = 5;
@@ -105,6 +115,11 @@ void CLevel::remove_objects	()
 
 	g_pGamePersistent->destroy_particles		(false);
 
+	if (g_pStringContainer)
+		g_pStringContainer->clean();
+
+	Memory.mem_compact();
+
 //.	xr_delete									(m_seniority_hierarchy_holder);
 //.	m_seniority_hierarchy_holder				= xr_new<CSeniorityHierarchyHolder>();
 	if (!IsGameTypeSingle()) Msg("CLevel::remove_objects - End");
@@ -153,6 +168,9 @@ void CLevel::net_Stop		()
 	
 	//WARNING ! remove_objects() uses this flag, so position of this line must e here ..
 	game_configured				= FALSE;
+
+	if (Render)
+		Render->models_Clear(TRUE);
 	
 	IGame_Level::net_Stop		();
 	IPureClient::Disconnect		();
@@ -165,6 +183,11 @@ void CLevel::net_Stop		()
 
 	if (!g_dedicated_server)
 		ai().script_engine().collect_all_garbage	();
+
+	if (g_pStringContainer)
+		g_pStringContainer->clean();
+
+	Memory.mem_compact();
 
 #ifdef DEBUG
 	show_animation_stats		();
