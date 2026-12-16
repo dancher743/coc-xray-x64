@@ -112,16 +112,28 @@ void CLevel::g_sv_Spawn		(CSE_Abstract* E)
 #ifdef DEBUG_MEMORY_MANAGER
 	mem_alloc_gather_stats		(false);
 #endif // DEBUG_MEMORY_MANAGER
-	if (0==O || (!O->net_Spawn	(E))) 
+	if (0 == O)
 	{
+		Msg("! [SPAWN_ERROR] Objects.Create returned NULL for [%s] id=[%d]", *E->s_name, E->ID);
+		FlushLog();
+#ifdef DEBUG_MEMORY_MANAGER
+		mem_alloc_gather_stats	(!!psAI_Flags.test(aiDebugOnFrameAllocs));
+#endif // DEBUG_MEMORY_MANAGER
+		return;
+	}
+
+	if (!O->net_Spawn(E)) 
+	{
+		Msg("! Failed to spawn entity '%s' [id=%d]", *E->s_name, E->ID);
+		FlushLog();
 		O->net_Destroy			( );
 		if(!g_dedicated_server)
 			client_spawn_manager().clear(O->ID());
 		Objects.Destroy			(O);
-		Msg						("! Failed to spawn entity '%s'",*E->s_name);
 #ifdef DEBUG_MEMORY_MANAGER
 		mem_alloc_gather_stats	(!!psAI_Flags.test(aiDebugOnFrameAllocs));
 #endif // DEBUG_MEMORY_MANAGER
+		return;
 	} else {
 #ifdef DEBUG_MEMORY_MANAGER
 		mem_alloc_gather_stats	(!!psAI_Flags.test(aiDebugOnFrameAllocs));
