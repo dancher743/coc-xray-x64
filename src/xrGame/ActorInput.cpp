@@ -459,8 +459,11 @@ void CActor::ActorUse()
 					{
 						if ( !m_pPersonWeLookingAt->deadbody_closed_status() )
 						{
-							if(pEntityAliveWeLookingAt->AlreadyDie() && 
-								pEntityAliveWeLookingAt->GetLevelDeathTime()+3000 < Device.dwTimeGlobal)
+							CCharacterPhysicsSupport* physics_support = pEntityAliveWeLookingAt->character_physics_support();
+							bool b_death_anim_finished = pEntityAliveWeLookingAt->AlreadyDie() &&
+								(!physics_support || !physics_support->interactive_motion());
+
+							if (b_death_anim_finished)
 								// 99.9% dead
 								pGameSP->StartCarBody(this, m_pPersonWeLookingAt );
 						}

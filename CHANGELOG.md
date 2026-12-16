@@ -46,6 +46,7 @@ All notable changes to this project will be documented in this file.
 - Fixed mutants stuck running in place (from [xray-monolith](https://github.com/themrdemonized/xray-monolith/) engine)
 - Fixed a crash when applying grass density changes in the DX11 renderer due to unsynchronized background tasks
 - Fixed a sound target resource cleanup issue that could cause missing audio and memory access violations
+- Fixed a 3-second delay before corpse looting by checking death animation completion instead
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations

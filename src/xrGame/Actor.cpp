@@ -1459,14 +1459,19 @@ void CActor::shedule_Update(u32 DT)
                     }
                     else
                     {
-                        bool b_allow_drag = !!pSettings->line_exist("ph_capture_visuals", pEntityAlive->cNameVisual());
-                        if (b_allow_drag)
+                        CCharacterPhysicsSupport* physics_support = pEntityAlive->character_physics_support();
+                        bool b_death_anim_finished = pEntityAlive->AlreadyDie() && (!physics_support || !physics_support->interactive_motion());
+                        if (b_death_anim_finished)
                         {
-                            m_sDefaultObjAction = m_sDeadCharacterUseOrDragAction;
-                        }
-                        else if (pEntityAlive->cast_inventory_owner())
-                        {
-                            m_sDefaultObjAction = m_sDeadCharacterUseAction;
+                            bool b_allow_drag = !!pSettings->line_exist("ph_capture_visuals", pEntityAlive->cNameVisual());
+                            if (b_allow_drag)
+                            {
+                                m_sDefaultObjAction = m_sDeadCharacterUseOrDragAction;
+                            }
+                            else if (pEntityAlive->cast_inventory_owner())
+                            {
+                                m_sDefaultObjAction = m_sDeadCharacterUseAction;
+                            }
                         }
                     } // m_pPersonWeLookingAt
                 }
