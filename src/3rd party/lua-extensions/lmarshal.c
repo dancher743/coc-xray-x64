@@ -427,7 +427,7 @@ static void mar_decode_value
         lua_pushnil(L);
         break;
     default:
-        luaL_error(L, "bad code");
+        luaL_error(L, "bad code (type=%d at %d/%d)", (int)(unsigned char)val_type, (int)((*p) - buf), (int)len);
     }
 }
 

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#define USE_OWN_MINI_DUMP
 #pragma hdrstop
 
 #include "xrdebug.h"
@@ -758,9 +759,7 @@ LONG WINAPI UnhandledFilter(_EXCEPTION_POINTERS* pExceptionInfo)
     }
     //return EXCEPTION_CONTINUE_EXECUTION;
 
-#ifdef USE_OWN_MINI_DUMP
     save_mini_dump(pExceptionInfo);
-#endif
 
     ShowCursor(true);
     ShowWindow(GetActiveWindow(), SW_FORCEMINIMIZE);
