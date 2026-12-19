@@ -746,7 +746,7 @@ LONG WINAPI UnhandledFilter(_EXCEPTION_POINTERS* pExceptionInfo)
         xr_strcat(error_message, sizeof(error_message), "\r\n");
 #ifdef DEBUG
         if (!IsDebuggerPresent())
-            os_clipboard::update_clipboard(buffer);
+            os_clipboard::update_clipboard(error_message);
 #endif //-DEBUG
     }
 
@@ -757,6 +757,10 @@ LONG WINAPI UnhandledFilter(_EXCEPTION_POINTERS* pExceptionInfo)
         Msg("at address 0x%p", pExceptionInfo->ExceptionRecord->ExceptionAddress);
     }
     //return EXCEPTION_CONTINUE_EXECUTION;
+
+#ifdef USE_OWN_MINI_DUMP
+    save_mini_dump(pExceptionInfo);
+#endif
 
     ShowCursor(true);
     ShowWindow(GetActiveWindow(), SW_FORCEMINIMIZE);

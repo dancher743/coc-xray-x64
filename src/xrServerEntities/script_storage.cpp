@@ -575,7 +575,7 @@ bool CScriptStorage::load_buffer(lua_State *L, LPCSTR caBuffer, size_t tSize, LP
 
         xr_sprintf(insert, header, caNameSpaceName, a, b);
         u32				str_len = xr_strlen(insert);
-        u32 const total_size = str_len + tSize;
+        size_t const total_size = str_len + tSize;
         LPSTR			script = 0;
         bool dynamic_allocation = false;
 
@@ -606,7 +606,7 @@ bool CScriptStorage::load_buffer(lua_State *L, LPCSTR caBuffer, size_t tSize, LP
         };
 
         xr_strcpy(script, total_size, insert);
-        CopyMemory(script + str_len, caBuffer, u32(tSize));
+        CopyMemory(script + str_len, caBuffer, tSize);
 
         l_iErrorCode = luaL_loadbuffer(L, script, tSize + str_len, caScriptName);
 

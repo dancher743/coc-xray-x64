@@ -372,7 +372,7 @@ extern "C" {
 */
 
 #ifndef CHUNK_SIZE_T
-#define CHUNK_SIZE_T unsigned long
+#define CHUNK_SIZE_T size_t
 #endif
 
 /* 
@@ -381,7 +381,7 @@ extern "C" {
   systems, intptr_t would suffice.
 */
 #ifndef PTR_UINT
-#define PTR_UINT unsigned long
+#define PTR_UINT uintptr_t
 #endif
 
 
@@ -5312,7 +5312,7 @@ static void *mmap (void *ptr, long size, long prot, long type, long handle, long
     assert (size % g_pagesize == 0);
     /* Allocate this */
     ptr = VirtualAlloc (ptr, size,
-					    MEM_RESERVE | MEM_COMMIT | MEM_TOP_DOWN, PAGE_READWRITE);
+					    MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
     if (! ptr) {
         ptr = (void *) MORECORE_FAILURE;
         goto mmap_exit;

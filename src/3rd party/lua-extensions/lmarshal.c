@@ -313,7 +313,7 @@ static int mar_encode_table(lua_State *L, mar_Buffer *buf, size_t *idx)
 static void mar_decode_value
     (lua_State *L, const char *buf, size_t len, const char **p, size_t *idx)
 {
-    size_t l;
+    uint32_t l = 0;
     char val_type = **p;
     mar_incr_ptr(MAR_CHR);
     switch (val_type) {

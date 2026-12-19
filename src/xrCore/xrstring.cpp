@@ -115,9 +115,9 @@ struct str_container_impl
         }
     }
 
-    int stat_economy()
+    s64 stat_economy()
     {
-        int counter = 0;
+        s64 counter = 0;
         for (u32 i = 0; i < buffer_size; ++i)
         {
             str_value* value = buffer[i];
@@ -156,7 +156,7 @@ str_value* str_container::dock(str_c value)
     VERIFY(HEADER + s_len_with_zero < 4096);
 
     // setup find structure
-    char header[sizeof(str_value)];
+    alignas(str_value) char header[sizeof(str_value)];
     str_value* sv = (str_value*)header;
     sv->dwReference = 0;
     sv->dwLength = s_len;
@@ -237,8 +237,8 @@ void str_container::dump(IWriter* W)
 u32 str_container::stat_economy()
 {
     cs.Enter();
-    int counter = 0;
-    counter -= sizeof(*this);
+    s64 counter = 0;
+    counter -= (s64)sizeof(*this);
     counter += impl->stat_economy();
     cs.Leave();
     return u32(counter);

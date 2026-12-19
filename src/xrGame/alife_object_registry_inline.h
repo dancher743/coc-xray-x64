@@ -6,7 +6,7 @@
 //	Description : ALife object registry inline functions
 ////////////////////////////////////////////////////////////////////////////
 
-#pragma oncea
+#pragma once
 
 IC	void CALifeObjectRegistry::add		(CSE_ALifeDynamicObject *object)
 {
