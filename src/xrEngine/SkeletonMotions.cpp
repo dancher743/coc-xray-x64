@@ -310,15 +310,12 @@ void motions_container::clean(bool force_destroy)
             motions_value* sv = it->second;
             if (0 == sv->m_dwReference)
             {
-                SharedMotionsMapIt i_current = it;
-                SharedMotionsMapIt i_next = ++it;
                 xr_delete(sv);
-                container.erase(i_current);
-                it = i_next;
+                it = container.erase(it);
             }
             else
             {
-                it++;
+                ++it;
             }
         }
     }
