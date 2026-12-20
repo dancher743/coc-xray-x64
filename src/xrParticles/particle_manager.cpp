@@ -147,8 +147,7 @@ void CParticleManager::Update(int effect_id, int alist_id, float dt)
     ParticleEffect* pe	= GetEffectPtr(effect_id);
     ParticleActions* pa	= GetActionListPtr(alist_id);
 
-	VERIFY(pa);
-	VERIFY(pe);
+	if (!pa || !pe) return;
 
 	pa->lock();
 
@@ -156,7 +155,7 @@ void CParticleManager::Update(int effect_id, int alist_id, float dt)
     float kill_old_time = 1.0f;
 	for(PAVecIt it=pa->begin(); it!=pa->end(); it++)
 	{
-		VERIFY((*it));
+		if (!(*it)) continue;
     	(*it)->Execute	(pe, dt, kill_old_time);
 	}
 	pa->unlock();
@@ -268,7 +267,7 @@ u32 CParticleManager::LoadActions(int alist_id, IReader& R)
 	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	// Execute the specified action list.
 	ParticleActions* pa		= GetActionListPtr(alist_id);
-	VERIFY(pa);
+	if (!pa) return 0;
     pa->clear				();
     if (R.length())
 	{
