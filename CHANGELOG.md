@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - Added `npc_on_item_before_trade` callback
 - Enabled the grenade HUD indicator for thrown grenades
 - Added engine version logging to `xrCore`
+- Added debug symbols (`.pdb`) generation for `Release` to simplify crash dump analysis
 
 ### Improvements
 - Corrected the reading of vector from `user.ltx`
