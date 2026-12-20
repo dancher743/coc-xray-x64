@@ -99,12 +99,14 @@ BOOL ShaderElement::equal	(ShaderElement* S)
 //
 BOOL Shader::equal	(Shader& S)
 {
-	return
-		E[0]->equal(&*S.E[0]) &&
-		E[1]->equal(&*S.E[1]) &&
-		E[2]->equal(&*S.E[2]) &&
-		E[3]->equal(&*S.E[3]) &&
-		E[4]->equal(&*S.E[4]);
+	for (u32 i = 0; i < 6; ++i)
+	{
+		ShaderElement* e1 = E[i]._get();
+		ShaderElement* e2 = S.E[i]._get();
+		if (e1 == e2) continue;
+		if (!e1 || !e2 || !e1->equal(*e2)) return FALSE;
+	}
+	return TRUE;
 }
 BOOL Shader::equal	(Shader* S)
 {	return	equal(*S);	}

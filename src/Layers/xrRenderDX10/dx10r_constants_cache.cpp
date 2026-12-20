@@ -63,9 +63,7 @@ dx10ConstantBuffer& R_constants::GetCBuffer(R_constant* C, BufferType BType)
 #endif
 
 	FATAL("Unreachable code");
-	//Just hack to avoid warning;
-	dx10ConstantBuffer* ptr = 0;
-	return *ptr;
+	NODEFAULT;
 }
 
 void R_constants::flush_cache()
