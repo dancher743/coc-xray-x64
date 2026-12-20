@@ -366,7 +366,15 @@ void CResourceManager::DeferredUpload()
     CTimer timer;
     timer.Start();
 
+    // Warm up section in main thread before spawning worker threads
+    if (pSettings && pSettings->section_exist("reduce_lod_texture_list"))
+        pSettings->r_section("reduce_lod_texture_list");
+
+#if !defined(USE_DX10) && !defined(USE_DX11)
+    if (true)
+#else
     if (texture_count <= 100)
+#endif
     {
         Msg("CResourceManager::DeferredUpload -> one thread");
 

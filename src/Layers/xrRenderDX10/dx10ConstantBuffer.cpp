@@ -43,7 +43,7 @@ dx10ConstantBuffer::dx10ConstantBuffer(ID3DShaderReflectionConstantBuffer* pTabl
 		m_MembersNames[i] = var_desc.Name;
 	}
 
-	m_uiMembersCRC = crc32( &m_MembersList[0], Desc.Variables*sizeof(m_MembersList[0]));
+	m_uiMembersCRC = m_MembersList.empty() ? 0 : crc32(m_MembersList.data(), Desc.Variables * sizeof(m_MembersList[0]));
 
 	R_CHK(dx10BufferUtils::CreateConstantBuffer(&m_pBuffer, Desc.Size));
 	VERIFY(m_pBuffer);
@@ -65,7 +65,7 @@ bool dx10ConstantBuffer::Similar(dx10ConstantBuffer &_in)
 	if ( m_MembersList.size() != _in.m_MembersList.size() )
 		return false;
 
-	if ( memcmp(&m_MembersList[0], &_in.m_MembersList[0], m_MembersList.size()*sizeof(m_MembersList[0])) )
+	if ( !m_MembersList.empty() && memcmp(m_MembersList.data(), _in.m_MembersList.data(), m_MembersList.size() * sizeof(m_MembersList[0])) )
 		return false;
 
 	VERIFY(m_MembersNames.size() == _in.m_MembersNames.size());

@@ -34,6 +34,7 @@ CTexture::CTexture		()
 	pTheora				= NULL;
 	desc_cache			= 0;
 	seqMSPF				= 0;
+	ZeroMemory			(&desc, sizeof(desc));
 	flags.MemoryUsage	= 0;
 	flags.bLoaded		= false;
 	flags.bUser			= false;
@@ -250,6 +251,7 @@ void CTexture::Load		()
 				_fs->r_string	(buffer,sizeof(buffer));
 			}
 			u32 fps	= atoi(buffer);
+			if (fps == 0) fps = 1;
 			seqMSPF		= 1000/fps;
 
 			while (!_fs->eof())

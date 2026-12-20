@@ -60,7 +60,7 @@ void  dxRenderDeviceRender::Reset( HWND hWnd, u32 &dwWidth, u32 &dwHeight, float
     _SHOW_REF("*ref -CRenderDevice::ResetTotal: DeviceREF:",HW.pDevice);
 #endif // DEBUG	
 
-    Resources->reset_begin	();
+    if (Resources) Resources->reset_begin();
     Memory.mem_compact		();
     HW.Reset				(hWnd);
 
@@ -74,7 +74,7 @@ void  dxRenderDeviceRender::Reset( HWND hWnd, u32 &dwWidth, u32 &dwHeight, float
 
     fWidth_2				= float(dwWidth/2);
     fHeight_2				= float(dwHeight/2);
-    Resources->reset_end	();
+    if (Resources) Resources->reset_end();
 
 #ifdef DEBUG
     _SHOW_REF("*ref +CRenderDevice::ResetTotal: DeviceREF:",HW.pDevice);

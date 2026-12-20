@@ -467,7 +467,7 @@ void CRender::reset_begin()
 				Lights_LastFrame[it]->svis.resetoccq ()	;
 			} catch (...)
 			{
-				Msg	("! Failed to flush-OCCq on light [%d] %X",it,*(u32*)(&Lights_LastFrame[it]));
+				Msg	("! Failed to flush-OCCq on light [%d] %p", it, static_cast<void*>(Lights_LastFrame[it]));
 			}
 		}
 		Lights_LastFrame.clear	();
@@ -1592,6 +1592,8 @@ HRESULT	CRender::shader_compile			(
 			else
 				Msg					("Can't compile shader hr=0x%08x", _result);
 		}
+		_RELEASE(pShaderBuf);
+		_RELEASE(pErrorBuf);
 	}
 
 	return		_result;

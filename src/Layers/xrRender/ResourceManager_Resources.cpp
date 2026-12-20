@@ -162,8 +162,8 @@ SVS*	CResourceManager::_CreateVS		(LPCSTR _name)
 		FS.update_path				(cname,	"$game_shaders$", cname);
 //		LPCSTR						target		= NULL;
 
-		IReader*					fs			= FS.r_open(cname);
-		R_ASSERT3					(fs, "shader file doesnt exist", cname);
+		IReader*					file		= FS.r_open(cname);
+		R_ASSERT3					(file, "shader file doesnt exist", cname);
 
 		// Select target
 		LPCSTR						c_target	= "vs_2_0";
@@ -172,8 +172,6 @@ SVS*	CResourceManager::_CreateVS		(LPCSTR _name)
 		else 							c_target="vs_1_1";
 
 		// duplicate and zero-terminate
-		IReader* file			= FS.r_open(cname);
-		R_ASSERT2				( file, cname );
 		u32	const size			= file->length();
 		char* const data		= (LPSTR)_alloca(size + 1);
 		CopyMemory				( data, file->pointer(), size );
