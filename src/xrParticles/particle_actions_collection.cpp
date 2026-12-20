@@ -756,6 +756,7 @@ void PAExplosion::Transform(const Fmatrix& m)
 // Follow the next particle in the list
 void PAFollow::Execute(ParticleEffect *effect, const float dt, float& tm_max)
 {
+	if (effect->p_count < 2) return;
 	float magdt = magnitude * dt;
 	float max_radiusSqr = max_radius * max_radius;
 	
@@ -941,7 +942,7 @@ void PAScatter::Execute(ParticleEffect *effect, const float dt, float& tm_max)
 			// Soften by epsilon to avoid tight encounters to infinity
 			float rSqr = dir.length2();
 			
-			if(rSqr < max_radiusSqr)
+			if(rSqr < max_radiusSqr && rSqr > EPS_S)
 			{
 				pVector accel;
                 accel = dir/_sqrt(rSqr);
@@ -966,11 +967,11 @@ void PAScatter::Execute(ParticleEffect *effect, const float dt, float& tm_max)
 			// Soften by epsilon to avoid tight encounters to infinity
 			float rSqr = dir.length2();
 			
-			pVector accel;
-            accel = dir/_sqrt(rSqr);
-			
-			// Step velocity with acceleration
-			m.vel += accel * (magdt / (rSqr + epsilon));
+			if (rSqr > EPS_S)
+			{
+				pVector accel = dir / _sqrt(rSqr);
+				m.vel += accel * (magdt / (rSqr + epsilon));
+			}
 		}
 	}
 }
@@ -1745,12 +1746,13 @@ void PATurbulenceExecuteStream( LPVOID lpvParams )
 		_vmn = _mm_add_ss( _vmn , _tmp );			// _vmn = 00 | zz | yy | xx + yy + zz
 		_vmn = _mm_sqrt_ss( _vmn );					// _vmn = 00 | zz | yy | vmn
 
-		_vmo = _mm_div_ss( _vmo , _vmn );			// _vmo = 00 | zz | yy | scale
-
-		_vmo = _mm_shuffle_ps( _vmo , _vmo , _MM_SHUFFLE( 0 , 0 , 0 , 0 ) ); // _vmo = scale | scale | scale | scale
-		_mvel = _mm_mul_ps( _mvel , _vmo );
-
-		_mm_store_fvector( m.vel , _mvel );
+		if (_mm_cvtss_f32(_vmn) > EPS_S)
+		{
+			_vmo = _mm_div_ss( _vmo , _vmn );
+			_vmo = _mm_shuffle_ps( _vmo , _vmo , _MM_SHUFFLE( 0 , 0 , 0 , 0 ) );
+			_mvel = _mm_mul_ps( _mvel , _vmo );
+			_mm_store_fvector( m.vel , _mvel );
+		}
 	}
 
 }
@@ -1776,7 +1778,7 @@ void PATurbulence::Execute(ParticleEffect *effect, const float dt, float& tm_max
 
 	u32 nWorkers = ttapi_GetWorkersCount();
 
-	if ( p_cnt < nWorkers * 20 )
+	if ( nWorkers == 0 || p_cnt < nWorkers * 20 )
 		nWorkers = 1;
 
 	TES_PARAMS* tesParams = (TES_PARAMS*) _alloca( sizeof(TES_PARAMS) * nWorkers );

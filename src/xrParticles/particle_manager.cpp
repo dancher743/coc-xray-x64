@@ -19,6 +19,13 @@ CParticleManager::CParticleManager	()
 
 CParticleManager::~CParticleManager	()
 {
+	for (auto& eff : effect_vec)
+		xr_delete(eff);
+	effect_vec.clear();
+
+	for (auto& alist : m_alist_vec)
+		xr_delete(alist);
+	m_alist_vec.clear();
 }
 
 ParticleEffect*	CParticleManager::GetEffectPtr(int effect_id)
