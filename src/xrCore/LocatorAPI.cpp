@@ -481,20 +481,19 @@ void CLocatorAPI::ProcessArchive(LPCSTR _path)
 
 void CLocatorAPI::unload_archive(CLocatorAPI::archive& A)
 {
-    files_it I = m_files.begin();
-    for (; I != m_files.end(); ++I)
+    for (files_it I = m_files.begin(); I != m_files.end();)
     {
-        const file& entry = *I;
-        if (entry.vfs == A.vfs_idx)
+        if (I->vfs == A.vfs_idx)
         {
 #ifndef MASTER_GOLD
             Msg("unregistering file [%s]", I->name);
 #endif // #ifndef MASTER_GOLD
             char* str = LPSTR(I->name);
             xr_free(str);
-            m_files.erase(I);
-            break;
+            I = m_files.erase(I);
         }
+        else
+            ++I;
     }
     A.close();
 }

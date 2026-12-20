@@ -20,14 +20,15 @@
 #ifdef FS_DEBUG
 XRCORE_API u32 g_file_mapped_memory = 0;
 u32 g_file_mapped_count = 0;
-typedef xr_map<u32, std::pair<u32, shared_str> > FILE_MAPPINGS;
+typedef xr_map<uintptr_t, std::pair<u32, shared_str> > FILE_MAPPINGS;
 FILE_MAPPINGS g_file_mappings;
 
 void register_file_mapping(void* address, const u32& size, LPCSTR file_name)
 {
-    FILE_MAPPINGS::const_iterator I = g_file_mappings.find(*(u32*)&address);
+    uintptr_t addr_key = reinterpret_cast<uintptr_t>(address);
+    FILE_MAPPINGS::const_iterator I = g_file_mappings.find(addr_key);
     VERIFY(I == g_file_mappings.end());
-    g_file_mappings.insert(std::make_pair(*(u32*)&address, std::make_pair(size, shared_str(file_name))));
+    g_file_mappings.insert(std::make_pair(addr_key, std::make_pair(size, shared_str(file_name))));
 
     // Msg ("++register_file_mapping(%2d): [0x%08x]%s", g_file_mapped_count + 1, *((u32*)&address), file_name);
 
@@ -43,7 +44,7 @@ void register_file_mapping(void* address, const u32& size, LPCSTR file_name)
 
 void unregister_file_mapping(void* address, const u32& size)
 {
-    FILE_MAPPINGS::iterator I = g_file_mappings.find(*(u32*)&address);
+    FILE_MAPPINGS::iterator I = g_file_mappings.find(reinterpret_cast<uintptr_t>(address));
     VERIFY(I != g_file_mappings.end());
     // VERIFY2 ((*I).second.first == size,make_string("file mapping sizes are different: %d -> %d",(*I).second.first,size));
     g_file_mapped_memory -= (*I).second.first;
@@ -66,8 +67,8 @@ XRCORE_API void dump_file_mappings()
     FILE_MAPPINGS::const_iterator E = g_file_mappings.end();
     for (; I != E; ++I)
         Msg(
-        "* [0x%08x][%d][%s]",
-        (*I).first,
+        "* [0x%p][%d][%s]",
+        reinterpret_cast<void*>((*I).first),
         (*I).second.first,
         (*I).second.second.c_str()
         );
@@ -474,12 +475,12 @@ void IReader::r_string(xr_string& dest)
 }
 void IReader::r_stringZ(char* dest, u32 tgt_sz)
 {
-    char* src = (char*)data;
-    u32 sz = xr_strlen(src);
+    char* src = (char*)data + Pos;
+    u32 sz = (u32)strnlen(src, elapsed());
     R_ASSERT2(sz < tgt_sz, "Dest string less than needed.");
-    while ((src[Pos] != 0) && (!eof())) *dest++ = src[Pos++];
+    while ((data[Pos] != 0) && (!eof())) *dest++ = data[Pos++];
     *dest = 0;
-    Pos++;
+    if (!eof()) Pos++;
 }
 void IReader::r_stringZ(shared_str& dest)
 {

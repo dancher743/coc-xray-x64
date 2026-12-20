@@ -125,7 +125,7 @@ void xrCore::_initialize(LPCSTR _ApplicationName, LogCallback cb, BOOL init_fs, 
         EFS._initialize();
 #ifdef DEBUG
 #ifndef _EDITOR
-        Msg("Process heap 0x%08x", GetProcessHeap());
+        Msg("Process heap 0x%p", GetProcessHeap());
 #endif
 #endif // DEBUG
     }
@@ -187,6 +187,8 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD ul_reason_for_call, LPVOID lpvRese
         timeBeginPeriod(1);
         break;
     case DLL_THREAD_DETACH:
+        if (!strstr(GetCommandLine(), "-editor"))
+            CoUninitialize();
         break;
     case DLL_PROCESS_DETACH:
 #ifdef USE_MEMORY_MONITOR

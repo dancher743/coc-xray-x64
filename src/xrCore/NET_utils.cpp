@@ -288,7 +288,8 @@ void NET_Packet::r_stringZ(LPSTR S)
     if (!inistream)
     {
         LPCSTR data = LPCSTR(&B.data[r_pos]);
-        size_t len = xr_strlen(data);
+        size_t len = strnlen(data, r_elapsed());
+        R_ASSERT2(len < r_elapsed(), "Unterminated string in NET_Packet");
         r(S, (u32)len + 1);
     }
     else
@@ -332,7 +333,8 @@ void NET_Packet::skip_stringZ()
     if (!inistream)
     {
         LPCSTR data = LPCSTR(&B.data[r_pos]);
-        u32 len = xr_strlen(data);
+        u32 len = (u32)strnlen(data, r_elapsed());
+        R_ASSERT2(len < r_elapsed(), "Unterminated string in NET_Packet");
         r_advance(len + 1);
     }
     else
@@ -369,7 +371,8 @@ void NET_Packet::r_stringZ_s(LPSTR string, u32 const size)
     }
 
     LPCSTR data = LPCSTR(B.data + r_pos);
-    u32 length = xr_strlen(data);
+    u32 length = (u32)strnlen(data, r_elapsed());
+    R_ASSERT2(length < r_elapsed(), "Unterminated string in NET_Packet");
     R_ASSERT2((length + 1) <= size, "buffer overrun");
     r(string, length + 1);
 }

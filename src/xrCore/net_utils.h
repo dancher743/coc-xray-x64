@@ -69,8 +69,10 @@ public:
 
     void construct(const void* data, unsigned size)
     {
+        VERIFY(size <= NET_PacketSizeLimit);
         memcpy(B.data, data, size);
         B.count = size;
+        r_pos = 0;
     }
 
     NET_Buffer B;
@@ -78,7 +80,7 @@ public:
     u32 timeReceive;
     bool w_allow;
 public:
-    NET_Packet() :inistream(NULL), w_allow(true) {}
+    NET_Packet() :inistream(NULL), r_pos(0), timeReceive(0), w_allow(true) { B.count = 0; }
     // writing - main
     IC void write_start() { B.count = 0; INI_W(move_begin()); }
     IC void w_begin(u16 type) { B.count = 0; w_u16(type); }

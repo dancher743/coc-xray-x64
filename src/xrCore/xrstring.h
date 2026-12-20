@@ -11,10 +11,10 @@ typedef const char* str_c;
 #pragma warning(disable : 4200)
 struct XRCORE_API str_value
 {
+    str_value* next;
     u32 dwReference;
     u32 dwLength;
     u32 dwCRC;
-    str_value* next;
     char value[];
 };
 

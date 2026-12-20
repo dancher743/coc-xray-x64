@@ -32,7 +32,8 @@ public:
     };
 
 private:
-    xrCriticalSection(xrCriticalSection const& copy) {};  //noncopyable
+    xrCriticalSection(xrCriticalSection const& copy) = delete;
+    xrCriticalSection& operator=(xrCriticalSection const& copy) = delete;
     void* pmutex;
 #ifdef PROFILE_CRITICAL_SECTIONS
     LPCSTR m_id;

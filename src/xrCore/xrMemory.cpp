@@ -181,7 +181,7 @@ void xrMemory::mem_statistic(LPCSTR fn)
         u32 p_current = get_header(debug_info[it]._p);
         int pool_id = (mem_generic == p_current) ? -1 : p_current;
 
-        fprintf(Fa, "0x%08X[%2d]: %8d %s\n", *(u32*)(&debug_info[it]._p), pool_id, debug_info[it]._size, debug_info[it]._name);
+        fprintf(Fa, "0x%p[%2d]: %8zu %s\n", debug_info[it]._p, pool_id, debug_info[it]._size, debug_info[it]._name);
     }
 
     {
@@ -192,10 +192,9 @@ void xrMemory::mem_statistic(LPCSTR fn)
             while (list)
             {
                 pool.cs.Enter();
-                u32 temp = *(u32*)(&list);
-                if (!temp)
+                if (!list)
                     break;
-                fprintf(Fa, "0x%08X[%2d]: %8d mempool\n", temp, k, pool.s_element);
+                fprintf(Fa, "0x%p[%2d]: %8u mempool\n", static_cast<void*>(list), k, pool.s_element);
                 list = (u8*)*pool.access(list);
                 pool.cs.Leave();
             }
