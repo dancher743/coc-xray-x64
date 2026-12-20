@@ -50,20 +50,23 @@ void CSoundRender_Core::update	( const Fvector& P, const Fvector& D, const Fvect
 
 	// Update emmitters
 	//Msg	("! update: emitters");
-	for (it=0; it<s_emitters.size(); it++)
+	for (auto e_it = s_emitters.begin(); e_it != s_emitters.end(); )
 	{
-		CSoundRender_Emitter*	pEmitter = s_emitters[it];
+		CSoundRender_Emitter*	pEmitter = *e_it;
 		if (pEmitter->marker!=s_emitters_u)
 		{
 			pEmitter->update		(dt_sec);
 			pEmitter->marker		= s_emitters_u;
 		}
-		if (!pEmitter->isPlaying())		
+		if (!pEmitter->isPlaying())
 		{
 			// Stopped
 			xr_delete		(pEmitter);
-			s_emitters.erase(s_emitters.begin()+it);
-			it--;
+			e_it = s_emitters.erase(e_it);
+		}
+		else
+		{
+			++e_it;
 		}
 	}
 
@@ -209,7 +212,9 @@ float CSoundRender_Core::get_occlusion_to( const Fvector& hear_pt, const Fvector
 		if (0!=r_cnt){
 			for (u32 k=0; k<r_cnt; k++){
 				CDB::RESULT* R	 = _B+k;
-				occ_value		*= *(float*)&R->dummy;
+				float dummy_occ	 = 1.f;
+				memcpy(&dummy_occ, &R->dummy, sizeof(float));
+				occ_value		*= dummy_occ;
 			}
 		}
 	}
@@ -276,7 +281,9 @@ float CSoundRender_Core::get_occlusion(Fvector& P, float R, Fvector* occ)
 		if (0!=r_cnt){
 			for (u32 k=0; k<r_cnt; k++){
 				CDB::RESULT* R	 = _B+k;
-				occ_value		*= *(float*)&R->dummy;
+				float dummy_occ	 = 1.f;
+				memcpy(&dummy_occ, &R->dummy, sizeof(float));
+				occ_value		*= dummy_occ;
 			}
 		}
 	}

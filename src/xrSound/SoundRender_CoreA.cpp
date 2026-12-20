@@ -181,6 +181,8 @@ void CSoundRender_CoreA::_clear	()
 		T->_destroy				();
         xr_delete				(T);
 	}
+	s_targets.clear				();
+	s_targets.clear				();
     // Reset the current context to NULL.
     alcMakeContextCurrent		(NULL);         
     // Release the context and the device.

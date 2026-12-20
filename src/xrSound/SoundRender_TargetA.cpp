@@ -12,6 +12,8 @@ CSoundRender_TargetA::CSoundRender_TargetA():CSoundRender_Target()
     cache_gain			= 0.f;
     cache_pitch			= 1.f;
     pSource				= 0;
+    buf_block			= 0;
+    ZeroMemory(pBuffers, sizeof(pBuffers));
 }
 
 CSoundRender_TargetA::~CSoundRender_TargetA()
@@ -34,6 +36,9 @@ BOOL	CSoundRender_TargetA::_initialize		()
         return			TRUE;
     }else{
     	Msg				("! sound: OpenAL: Can't create source. Error: %s.",(LPCSTR)alGetString(error));
+        pSource			= 0;
+        alDeleteBuffers	(sdef_target_count, pBuffers);
+        ZeroMemory(pBuffers, sizeof(pBuffers));
         return 			FALSE;
     }
 }
@@ -77,7 +82,7 @@ void	CSoundRender_TargetA::stop			()
 	if (rendering)
 	{
 		A_CHK		(alSourceStop(pSource));
-		A_CHK		(alSourcei	(pSource, AL_BUFFER,   NULL));
+		A_CHK		(alSourcei	(pSource, AL_BUFFER,   0));
 		A_CHK		(alSourcei	(pSource, AL_SOURCE_RELATIVE,	TRUE));
 	}
     inherited::stop	();
@@ -88,7 +93,7 @@ void	CSoundRender_TargetA::rewind			()
 	inherited::rewind();
 
 	A_CHK			(alSourceStop(pSource));
-	A_CHK			(alSourcei	(pSource, AL_BUFFER,   NULL));
+	A_CHK			(alSourcei	(pSource, AL_BUFFER,   0));
 	for (u32 buf_idx=0; buf_idx<sdef_target_count; buf_idx++)
 		fill_block	(pBuffers[buf_idx]);
 	A_CHK			(alSourceQueueBuffers	(pSource, sdef_target_count, pBuffers));	
