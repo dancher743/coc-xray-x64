@@ -351,8 +351,10 @@ void CScriptGameObject::DropItemAndTeleport(CScriptGameObject* pItem, Fvector po
 
 void CScriptGameObject::MakeItemActive(CScriptGameObject* pItem)
 {
+    if (!pItem) return;
     CInventoryOwner* owner = smart_cast<CInventoryOwner*>(&object());
     CInventoryItem* item = smart_cast<CInventoryItem*>(&pItem->object());
+    if (!owner || !item) return;
     u16 slot = item->BaseSlot();
 
     CInventoryItem* item_in_slot = owner->inventory().ItemFromSlot(slot);
@@ -1727,7 +1729,7 @@ CScriptGameObject *CScriptGameObject::ItemOnBelt	(u32 item_id) const
 	}
 
 	TIItemContainer *belt = &(inventory_owner->inventory().m_belt);
-	if (belt->size() < item_id) {
+	if (belt->size() <= item_id) {
 		ai().script_engine().script_log			(ScriptStorage::eLuaMessageTypeError,"item_on_belt: item id outside belt!");
 		return		(0);
 	}

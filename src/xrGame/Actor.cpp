@@ -164,6 +164,10 @@ CActor::CActor() : CEntityAlive(), current_ik_cam_shift(0)
     m_bAnimTorsoPlayed = false;
 
     m_pPhysicsShell = NULL;
+    m_pPhysics_support = NULL;
+    m_pInvBoxWeLookingAt = NULL;
+    m_sndShockEffector = NULL;
+    last_hit_frame = 0;
 
 //Alundaio
 #ifdef ACTOR_FEEL_GRENADE
@@ -624,13 +628,16 @@ void	CActor::Hit(SHit* pHDS)
             HDS.add_wound = true;
             if (g_Alive())
             {
+				const CGameObject* pWhoGO = HDS.who ? smart_cast<const CGameObject*>(HDS.who) : nullptr;
+				CScriptGameObject* pWhoLua = pWhoGO ? pWhoGO->lua_game_object() : nullptr;
+
 				CScriptHit tLuaHit;
 
 				tLuaHit.m_fPower = HDS.power;
 				tLuaHit.m_fImpulse = HDS.impulse;
 				tLuaHit.m_tDirection = HDS.direction();
 				tLuaHit.m_tHitType = HDS.hit_type;
-				tLuaHit.m_tpDraftsman = smart_cast<const CGameObject*>(HDS.who)->lua_game_object();
+				tLuaHit.m_tpDraftsman = pWhoLua;
 
 				luabind::functor<bool>	funct;
 				if (ai().script_engine().functor("_G.CActor__BeforeHitCallback", funct))
@@ -651,7 +658,7 @@ void	CActor::Hit(SHit* pHDS)
                     this->lua_game_object(),
                     HDS.damage(),
                     HDS.direction(),
-                    smart_cast<const CGameObject*>(HDS.who)->lua_game_object(),
+                    pWhoLua,
                     HDS.boneID
                     );
             }

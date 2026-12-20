@@ -47,14 +47,19 @@ void CALifeStorageManager::save	(LPCSTR save_name_no_check, bool update_name)
 {
 	LPCSTR game_saves_path		= FS.get_path("$game_saves$")->m_Path;
 
-	string_path					save_name;
-	strncpy_s					(save_name, sizeof(save_name), save_name_no_check, sizeof(save_name)-5-xr_strlen(SAVE_EXTENSION)-xr_strlen(game_saves_path));
+	string_path					save_name = "";
+	if (save_name_no_check && save_name_no_check[0])
+	{
+		ptrdiff_t max_len = static_cast<ptrdiff_t>(sizeof(save_name)) - 5 - static_cast<ptrdiff_t>(xr_strlen(SAVE_EXTENSION)) - static_cast<ptrdiff_t>(xr_strlen(game_saves_path));
+		if (max_len > 0)
+			strncpy_s			(save_name, sizeof(save_name), save_name_no_check, static_cast<size_t>(max_len));
+	}
 
 	xr_strcpy					(g_last_saved_game, save_name);
 
 	string_path					save;
 	xr_strcpy					(save,m_save_name);
-	if (save_name)
+	if (save_name[0])
 	{
 		strconcat				(sizeof(m_save_name), m_save_name, save_name, SAVE_EXTENSION);
 	}
@@ -165,15 +170,20 @@ bool CALifeStorageManager::load	(LPCSTR save_name_no_check)
 {
 	LPCSTR game_saves_path		= FS.get_path("$game_saves$")->m_Path;
 
-	string_path					save_name;
-	strncpy_s					(save_name, sizeof(save_name), save_name_no_check, sizeof(save_name)-5-xr_strlen(SAVE_EXTENSION)-xr_strlen(game_saves_path));
+	string_path					save_name = "";
+	if (save_name_no_check && save_name_no_check[0])
+	{
+		ptrdiff_t max_len = static_cast<ptrdiff_t>(sizeof(save_name)) - 5 - static_cast<ptrdiff_t>(xr_strlen(SAVE_EXTENSION)) - static_cast<ptrdiff_t>(xr_strlen(game_saves_path));
+		if (max_len > 0)
+			strncpy_s			(save_name, sizeof(save_name), save_name_no_check, static_cast<size_t>(max_len));
+	}
 
 	CTimer						timer;
 	timer.Start					();
 
 	string_path					save;
 	xr_strcpy					(save,m_save_name);
-	if (!save_name) {
+	if (!save_name[0]) {
 		if (!xr_strlen(m_save_name))
 			R_ASSERT2			(false,"There is no file name specified!");
 	}

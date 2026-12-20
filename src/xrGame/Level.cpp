@@ -183,6 +183,9 @@ CLevel::~CLevel()
         ai().script_engine().remove_script_process(ScriptEngine::eScriptProcessorLevel);
     xr_delete(game);
     xr_delete(game_events);
+#ifdef SPAWN_ANTIFREEZE
+    xr_delete(spawn_events);
+#endif
     xr_delete(m_pBulletManager);
     xr_delete(pStatGraphR);
     xr_delete(pStatGraphS);
@@ -676,13 +679,10 @@ void CLevel::OnFrame()
         else
             m_level_sound_manager->Update();
     }
-    // defer LUA-GC-STEP
+    // defer LUA-GC-STEP (must run on main thread for LuaJIT safety)
     if (!g_dedicated_server)
     {
-        if (g_mt_config.test(mtLUA_GC))
-            Device.seqParallel.push_back(fastdelegate::FastDelegate0<>(this, &CLevel::script_gc));
-        else
-            script_gc();
+        script_gc();
     }
     if (pStatGraphR)
     {
