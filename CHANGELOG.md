@@ -49,6 +49,7 @@ All notable changes to this project will be documented in this file.
 - Fixed a sound target resource cleanup issue that could cause missing audio and memory access violations
 - Fixed a 3-second delay before corpse looting by checking death animation completion instead
 - Fixed a logless crash when a client object fails to spawn
+- Added fixes to the code of transferring from x32 to x64
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations
