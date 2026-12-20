@@ -19,6 +19,7 @@ CParticleManager::CParticleManager	()
 
 CParticleManager::~CParticleManager	()
 {
+	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	for (auto& eff : effect_vec)
 		xr_delete(eff);
 	effect_vec.clear();
@@ -30,12 +31,14 @@ CParticleManager::~CParticleManager	()
 
 ParticleEffect*	CParticleManager::GetEffectPtr(int effect_id)
 {
+	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	R_ASSERT(effect_id>=0&&effect_id<(int)effect_vec.size());
 	return effect_vec[effect_id];
 }
 
 ParticleActions* CParticleManager::GetActionListPtr(int a_list_num)
 {
+	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	R_ASSERT(a_list_num>=0&&a_list_num<(int)m_alist_vec.size());
 	return m_alist_vec[a_list_num];
 }
@@ -43,6 +46,7 @@ ParticleActions* CParticleManager::GetActionListPtr(int a_list_num)
 // create
 int CParticleManager::CreateEffect(u32 max_particles)
 {
+	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	int eff_id 		= -1;
 	for(int i=0; i<(int)effect_vec.size(); i++)
 		if(!effect_vec[i]){ eff_id=i; break;}
@@ -59,11 +63,13 @@ int CParticleManager::CreateEffect(u32 max_particles)
 }
 void CParticleManager::DestroyEffect(int effect_id)
 {
+	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	R_ASSERT(effect_id>=0&&effect_id<(int)effect_vec.size());
     xr_delete(effect_vec[effect_id]);
 }
 int	CParticleManager::CreateActionList()
 {
+	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	int list_id 		= -1;
 	for(u32 i=0; i<m_alist_vec.size(); ++i)
 		if(!m_alist_vec[i])
@@ -85,6 +91,7 @@ int	CParticleManager::CreateActionList()
 }
 void CParticleManager::DestroyActionList(int alist_id)
 {
+	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	R_ASSERT(alist_id>=0&&alist_id<(int)m_alist_vec.size());
     xr_delete(m_alist_vec[alist_id]);
 }
@@ -258,6 +265,7 @@ ParticleAction* CParticleManager::CreateAction(PActionEnum type)
 }
 u32 CParticleManager::LoadActions(int alist_id, IReader& R)
 {
+	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	// Execute the specified action list.
 	ParticleActions* pa		= GetActionListPtr(alist_id);
 	VERIFY(pa);
@@ -275,6 +283,7 @@ u32 CParticleManager::LoadActions(int alist_id, IReader& R)
 }
 void CParticleManager::SaveActions(int alist_id, IWriter& W)
 {
+	std::lock_guard<std::recursive_mutex> lock(m_pm_lock);
 	// Execute the specified action list.
 	ParticleActions* pa		= GetActionListPtr(alist_id);
 	VERIFY(pa);

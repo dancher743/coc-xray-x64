@@ -51,6 +51,7 @@ All notable changes to this project will be documented in this file.
 - Fixed a 3-second delay before corpse looting by checking death animation completion instead
 - Fixed a logless crash when a client object fails to spawn
 - Added fixes to the code of transferring from x32 to x64
+- Fixed thread race conditions and crashes in particle simulation
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations

@@ -3,6 +3,7 @@
 #define particle_managerH
 //---------------------------------------------------------------------------
 #include "particle_actions.h"
+#include <mutex>
 
 namespace PAPI{
     class CParticleManager: public IParticleManager
@@ -11,6 +12,7 @@ namespace PAPI{
 		// All accesses to these should be locked.
 		DEFINE_VECTOR				(ParticleEffect*,ParticleEffectVec,ParticleEffectVecIt);
 		DEFINE_VECTOR				(ParticleActions*,ParticleActionsVec,ParticleActionsVecIt);
+		mutable std::recursive_mutex m_pm_lock;
 		ParticleEffectVec			effect_vec;
 		ParticleActionsVec			m_alist_vec;
     public:
