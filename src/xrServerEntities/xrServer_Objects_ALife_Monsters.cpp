@@ -1438,7 +1438,9 @@ void CSE_ALifeCreatureActor::UPDATE_Read	(NET_Packet	&tNetPacket)
 
 	if (m_u16NumItems == 1)
 	{
-		tNetPacket.r_u8					( *((u8*)&(m_AliveState.enabled)) );
+		u8 tmp_enabled = 0;
+		tNetPacket.r_u8					( tmp_enabled );
+		m_AliveState.enabled			= (tmp_enabled != 0);
 
 		tNetPacket.r_vec3				( m_AliveState.angular_vel );
 		tNetPacket.r_vec3				( m_AliveState.linear_vel );

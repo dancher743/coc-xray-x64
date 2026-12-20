@@ -501,6 +501,8 @@ CSE_ALifeItemWeapon::CSE_ALifeItemWeapon	(LPCSTR caSection) : CSE_ALifeItem(caSe
         set_visual				(pSettings->r_string(caSection,"visual"));
 
 	m_addon_flags.zero			();
+	m_bZoom						= 0;
+	m_bZoom						= 0;
 
 	m_scope_status				=	(EWeaponAddonStatus)pSettings->r_s32(s_name,"scope_status");
 	m_silencer_status			=	(EWeaponAddonStatus)pSettings->r_s32(s_name,"silencer_status");
