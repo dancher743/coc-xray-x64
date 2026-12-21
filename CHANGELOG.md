@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 - Enabled the grenade HUD indicator for thrown grenades
 - Added engine version logging to `xrCore`
 - Added debug symbols (`.pdb`) generation for `Release` to simplify crash dump analysis
+- Made revision of main files in the folders: `xrEngine`, `xrCore`, `xrServerEntities`, `xrGame`, `xrSound`, `Layers`, `xrParticles`, `xrPhysics`, `xrCDB`
 
 ### Improvements
 - Corrected the reading of vector from `user.ltx`
