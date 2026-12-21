@@ -64,7 +64,7 @@ namespace CDB
 	private:
 		xrCriticalSection		cs;
 		Opcode::OPCODE_Model*	tree;
-		u32						status;		// 0=ready, 1=init, 2=building
+		volatile u32			status;		// 0=ready, 1=init, 2=building
 
 		// tris
 		TRI*					tris;
@@ -147,11 +147,11 @@ namespace CDB
 		ICF void		frustum_options	(u32 f)	{	frustum_mode = f;	}
 		void			frustum_query	(const MODEL *m_def, const CFrustum& F);
 
-		ICF RESULT*		r_begin			()	{	return &*rd.begin();		};
-		ICF RESULT*		r_end			()	{	return &*rd.end();			};
+		ICF RESULT*		r_begin			()	{	return rd.data();				};
+		ICF RESULT*		r_end			()	{	return rd.data() + rd.size();	};
 		RESULT&			r_add			()	;
 		void			r_free			()	;
-		ICF int			r_count			()	{	return rd.size();			};
+		ICF int			r_count			()	{	return static_cast<int>(rd.size());	};
 		ICF void		r_clear			()	{	rd.clear_not_free();		};
 		ICF void		r_clear_compact	()	{	rd.clear_and_free();		};
 	};
@@ -171,9 +171,9 @@ namespace CDB
         void			remove_duplicate_T	( );
 		void			calc_adjacency		( xr_vector<u32>& dest		);
 
-		Fvector*		getV			()	{ return &*verts.begin();		}
+		Fvector*		getV			()	{ return verts.data();			}
 		size_t			getVS			() 	{ return verts.size();			}
-		TRI*			getT			()	{ return &*faces.begin();		}
+		TRI*			getT			()	{ return faces.data();			}
 		size_t			getTS			()	{ return faces.size();			}
 		void			clear			()	{ verts.clear(); faces.clear();	}
 	};
@@ -213,9 +213,9 @@ namespace CDB
 		void				add_face_D	( const Fvector& v0, const Fvector& v1, const Fvector& v2, u32 dummy , u32 flags );
 
 		xr_vector<Fvector>& getV_Vec()			{ return verts;				}
-		Fvector*			getV()				{ return &*verts.begin();	}
+		Fvector*			getV()				{ return verts.data();		}
 		size_t				getVS()				{ return verts.size();		}
-		TRI*				getT()				{ return &*faces.begin();	}
+		TRI*				getT()				{ return faces.data();		}
 		u32					getfFlags(u32 index){ return flags[index];		}	
 IC		TRI&				getT(u32 index)		{ return faces[index];		}
 		size_t				getTS()				{ return faces.size();		}

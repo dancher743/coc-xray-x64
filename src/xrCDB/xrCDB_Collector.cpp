@@ -112,13 +112,9 @@ namespace CDB
 	{
 #if 1
 		VERIFY							(faces.size() < 65536);
-		const u32						edge_count = faces.size()*3;
-#ifdef _EDITOR
+		const u32						edge_count = static_cast<u32>(faces.size() * 3);
 		xr_vector<edge> _edges			(edge_count);
-		edge 							*edges = &*_edges.begin();
-#else
-		edge							*edges = (edge*)_alloca(edge_count*sizeof(edge));
-#endif
+		edge 							*edges = _edges.data();
 		edge							*i = edges;
 		xr_vector<TRI>::const_iterator	B = faces.begin(), I = B;
 		xr_vector<TRI>::const_iterator	E = faces.end();
@@ -335,9 +331,9 @@ namespace CDB
 		u32 P = 0xffffffff;
 
 		u32 ix,iy,iz;
-		ix = iFloor(float(V.x-VMmin.x)/VMscale.x*clpMX);
-		iy = iFloor(float(V.y-VMmin.y)/VMscale.y*clpMY);
-		iz = iFloor(float(V.z-VMmin.z)/VMscale.z*clpMZ);
+		ix = (VMscale.x > EPS_S) ? iFloor(float(V.x-VMmin.x)/VMscale.x*clpMX) : 0;
+		iy = (VMscale.y > EPS_S) ? iFloor(float(V.y-VMmin.y)/VMscale.y*clpMY) : 0;
+		iz = (VMscale.z > EPS_S) ? iFloor(float(V.z-VMmin.z)/VMscale.z*clpMZ) : 0;
 
 		//		R_ASSERT(ix<=clpMX && iy<=clpMY && iz<=clpMZ);
 		clamp(ix,(u32)0,clpMX);	clamp(iy,(u32)0,clpMY);	clamp(iz,(u32)0,clpMZ);
@@ -359,9 +355,9 @@ namespace CDB
 			VM[ix][iy][iz].push_back(P);
 
 			u32 ixE,iyE,izE;
-			ixE = iFloor(float(V.x+VMeps.x-VMmin.x)/VMscale.x*clpMX);
-			iyE = iFloor(float(V.y+VMeps.y-VMmin.y)/VMscale.y*clpMY);
-			izE = iFloor(float(V.z+VMeps.z-VMmin.z)/VMscale.z*clpMZ);
+			ixE = (VMscale.x > EPS_S) ? iFloor(float(V.x+VMeps.x-VMmin.x)/VMscale.x*clpMX) : 0;
+			iyE = (VMscale.y > EPS_S) ? iFloor(float(V.y+VMeps.y-VMmin.y)/VMscale.y*clpMY) : 0;
+			izE = (VMscale.z > EPS_S) ? iFloor(float(V.z+VMeps.z-VMmin.z)/VMscale.z*clpMZ) : 0;
 
 			//			R_ASSERT(ixE<=clpMX && iyE<=clpMY && izE<=clpMZ);
 			clamp(ixE,(u32)0,clpMX);	clamp(iyE,(u32)0,clpMY);	clamp(izE,(u32)0,clpMZ);

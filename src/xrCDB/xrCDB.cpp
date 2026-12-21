@@ -75,8 +75,8 @@ void	MODEL::build_thread		(void *params)
 	BTHREAD_params	P			= *( (BTHREAD_params*)params );
 	P.M->cs.Enter				();
 	P.M->build_internal			(P.V,P.Vcnt,P.T,P.Tcnt,P.BC,P.BCP);
-	P.M->status					= S_READY;
 	P.M->cs.Leave				();
+	P.M->status					= S_READY;
 	//Msg						("* xrCDB: cform build completed, memory usage: %d K",P.M->memory()/1024);
 }
 
