@@ -59,6 +59,7 @@ CPHShell::~CPHShell             ()
         xr_delete(*j);
     joints.clear();
     if(m_spliter_holder)xr_delete(m_spliter_holder);
+    if(m_pPhysicsShellAnimatorC)xr_delete(m_pPhysicsShellAnimatorC);
 
 }
 CPHShell::CPHShell()
@@ -345,7 +346,8 @@ CPhysicsElement* CPHShell::get_Element      (const shared_str & bone_name)
 }
 CPhysicsElement* CPHShell::get_Element      (LPCSTR bone_name)
 {
-        return get_Element((const shared_str&)(bone_name));
+    VERIFY(m_pKinematics);
+    return get_Element(m_pKinematics->LL_BoneID(bone_name));
 }
 CPhysicsElement* CPHShell::get_ElementByStoreOrder(u16 num)
 {
@@ -410,7 +412,8 @@ CPhysicsJoint* CPHShell::get_Joint(const shared_str &bone_name)
 
 CPhysicsJoint* CPHShell::get_Joint(LPCSTR bone_name)
 {
-    return get_Joint((const shared_str&)bone_name);
+    VERIFY(m_pKinematics);
+    return get_Joint(m_pKinematics->LL_BoneID(bone_name));
 }
 
 CPhysicsJoint* CPHShell::get_JointByStoreOrder      (u16 num)

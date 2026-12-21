@@ -67,7 +67,7 @@ CObjectSpace* __stdcall create_object_space()
 	g_SpatialSpace				= xr_new<ISpatial_DB>	();
 	g_SpatialSpacePhysic		= xr_new<ISpatial_DB>	();
 	os->Load( fr, 0 );
-	//xr_delete(fr);
+	xr_delete(fr);
 	return os;
 }
 CObjectSpace*	__stdcall	mesh_create_object_space(Fvector* verts, CDB::TRI* tris, const hdrCFORM &H, CDB::build_callback build_callback)
@@ -446,8 +446,8 @@ void CPHWorld::Step()
 	debug_output().dbg_contacts_num()=ContactGroup->num;
 #endif
 	dJointGroupEmpty(ContactGroup);//this is to be called after PhDataUpdate!!!-the order is critical!!!
-	ContactFeedBacks.empty();
-	ContactEffectors.empty();
+	ContactFeedBacks.clear();
+	ContactEffectors.clear();
 
 
 
@@ -483,8 +483,8 @@ void CPHWorld::StepTouch()
 		obj->spatial_move();
 	}
 	dJointGroupEmpty(ContactGroup);
-	ContactFeedBacks.empty();
-	ContactEffectors.empty();
+	ContactFeedBacks.clear();
+	ContactEffectors.clear();
 }
 
 u32 CPHWorld::CalcNumSteps (u32 dTime)

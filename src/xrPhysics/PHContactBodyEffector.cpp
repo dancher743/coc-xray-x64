@@ -22,6 +22,9 @@ void CPHContactBodyEffector::Merge(const dContact& contact, SGameMtl* material)
 
 void CPHContactBodyEffector::Apply()
 {
+	if (!m_body) return;
+	dBodySetData(m_body, NULL);
+	if (!m_material) return;
 	const dReal*	linear_velocity				=dBodyGetLinearVel(m_body);
 	dReal			linear_velocity_smag		=dDOT(linear_velocity,linear_velocity);
 	dReal			linear_velocity_mag			=_sqrt(linear_velocity_smag);
@@ -43,6 +46,7 @@ void CPHContactBodyEffector::Apply()
 		if(!m_material->Flags.is(SGameMtl::flPassable))
 		{
 			dVector3& norm=m_contact.geom.normal;
+			if (dDOT(norm, norm) <= EPS_S) return;
 			accurate_normalize(norm);
 			dMass m;
 			dBodyGetMass(m_body,&m);

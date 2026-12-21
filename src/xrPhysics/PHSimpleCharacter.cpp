@@ -1960,6 +1960,8 @@ IC bool valide_res( u16& res_material_idx, const collide::rq_result	&R )
 	if( !V )
 		return false;
 	IKinematics *K = V->dcast_PKinematics();
+	if( !K )
+		return false;
 	CBoneData &bd = K->LL_GetData( (u16)R.element );
 	res_material_idx= bd.game_mtl_idx;
 	return true;
