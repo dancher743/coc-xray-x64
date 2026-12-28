@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "x64_version.h"
 
-static const LPCSTR version = "1.0.0 RC 2";
+static const LPCSTR version = "1.0.0 RC 3";
 
 void LogX64Version()
 {
