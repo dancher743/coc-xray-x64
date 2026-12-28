@@ -136,8 +136,11 @@ void			ISpatial_NODE::_remove			(ISpatial* S)
 	S->spatial.node_ptr			=	NULL;
 	xr_vector<ISpatial*>::iterator	it = std::find(items.begin(),items.end(),S);
 	VERIFY				(it!=items.end());
-	items.erase			(it);
-	S->spatial.space->stat_objects	--;
+	if (it != items.end())
+	{
+		items.erase			(it);
+		S->spatial.space->stat_objects	--;
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -321,10 +324,13 @@ void			ISpatial_DB::remove		(ISpatial* S)
 	stat_remove.Begin	();
 #endif
 	ISpatial_NODE* N	= S->spatial.node_ptr;
-	N->_remove			(S);
+	if (N)
+	{
+		N->_remove			(S);
 
-	// Recurse
-	if (N->_empty())	_remove(N->parent,N);
+		// Recurse
+		if (N->_empty())	_remove(N->parent,N);
+	}
 
 #ifdef DEBUG
 	stat_remove.End		();
