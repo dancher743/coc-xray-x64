@@ -95,10 +95,10 @@ public:
     {
         R_ASSERT(inistream == NULL || w_allow);
         VERIFY(p && count);
-        VERIFY(B.count + count < NET_PacketSizeLimit);
+        R_ASSERT2(B.count + count < NET_PacketSizeLimit, make_string("NET_Packet buffer overflow: count=%u, add=%u, limit=%u", B.count, count, NET_PacketSizeLimit));
         CopyMemory(&B.data[B.count], p, count);
         B.count += count;
-        VERIFY(B.count < NET_PacketSizeLimit);
+        R_ASSERT2(B.count < NET_PacketSizeLimit, make_string("NET_Packet buffer overflow after write: count=%u, limit=%u", B.count, NET_PacketSizeLimit));
     }
     IC void w_seek(u32 pos, const void* p, u32 count);
     IC u32 w_tell() { return B.count; }
