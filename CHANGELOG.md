@@ -21,6 +21,7 @@ All notable changes to this project will be documented in this file.
 - Used render-target sampler for wallmark shader
 - Corrected xrCompress progress percentage
 - Improved memory cleanup on save reload and level transition
+- Added assertion to `NET_Packet` writing
 
 ### Fixes
 - Fixed rain sound after reloading a save
