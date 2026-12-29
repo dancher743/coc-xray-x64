@@ -430,7 +430,16 @@ void CHW::CreateDevice( HWND m_hWnd, bool move_window )
 
 void CHW::DestroyDevice()
 {
-	//	Destroy state managers
+	//	Clear pipeline state and flush pending GPU commands
+#ifdef USE_DX11
+	if (pContext)
+	{
+		pContext->ClearState();
+		pContext->Flush();
+	}
+#endif
+
+	// Destroy state managers
 	StateManager.Reset();
 	RSManager.ClearStateArray();
 	DSSManager.ClearStateArray();
@@ -442,13 +451,12 @@ void CHW::DestroyDevice()
 
 	_SHOW_REF				("refCount:pBaseRT",pBaseRT);
 	_RELEASE				(pBaseRT);
-//#ifdef DEBUG
-//	_SHOW_REF				("refCount:dwDebugSB",dwDebugSB);
-//	_RELEASE				(dwDebugSB);
-//#endif
 
 	//	Must switch to windowed mode to release swap chain
-	if (!m_ChainDesc.Windowed) m_pSwapChain->SetFullscreenState( FALSE, NULL);
+	if (m_pSwapChain)
+	{
+		m_pSwapChain->SetFullscreenState(FALSE, NULL);
+	}
 	_SHOW_REF				("refCount:m_pSwapChain",m_pSwapChain);
 	_RELEASE				(m_pSwapChain);
 
@@ -461,7 +469,6 @@ void CHW::DestroyDevice()
 #endif
 	_SHOW_REF				("DeviceREF:",HW.pDevice);
 	_RELEASE				(HW.pDevice);
-
 
 	DestroyD3D				();
 

@@ -56,6 +56,7 @@ All notable changes to this project will be documented in this file.
 - Added fixes to the code of transferring from x32 to x64
 - Fixed thread race conditions and crashes in particle simulation
 - Fixed a memory access violation in `ISpatial_NODE::_remove` function during level unload
+- Fixed crash in `dxgi.dll` on exit in DX10/DX11 renderers
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations
