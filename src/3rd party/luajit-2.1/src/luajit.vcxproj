@@ -65,22 +65,15 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(SolutionDir)Common.props" />
   </ImportGroup>
-  <PropertyGroup Label="UserMacros">
-    <LuaJitBuildFlags Condition="'$(Platform)'=='x64'">gc64</LuaJitBuildFlags>
-    <LuaJitBuildFlags Condition="'$(Platform)'!='x64'"></LuaJitBuildFlags>
-  </PropertyGroup>
+  <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <NMakeBuildCommandLine>msvcbuild.bat
-if not exist "$(xrLibDir)" mkdir "$(xrLibDir)"
-if not exist "$(xrBinDir)" mkdir "$(xrBinDir)"
-copy /Y "$(xr3rdPartyDir)luajit-2.1\src\lua51.lib" "$(xrLibDir)lua51.lib"
-copy /Y "$(xr3rdPartyDir)luajit-2.1\src\lua51.dll" "$(xrBinDir)lua51.dll"</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine>msvcbuild.bat
-if not exist "$(xrLibDir)" mkdir "$(xrLibDir)"
-if not exist "$(xrBinDir)" mkdir "$(xrBinDir)"
-copy /Y "$(xr3rdPartyDir)luajit-2.1\src\lua51.lib" "$(xrLibDir)lua51.lib"
-copy /Y "$(xr3rdPartyDir)luajit-2.1\src\lua51.dll" "$(xrBinDir)lua51.dll"</NMakeReBuildCommandLine>
-    <NMakeOutput>$(xrLibDir)lua51.lib</NMakeOutput>
+    <NMakeBuildCommandLine>call "$(ProjectDir)msvcbuild.bat"
+xcopy /Y /I "$(ProjectDir)lua51.lib" "$(xrLibDir)"
+xcopy /Y /I "$(ProjectDir)lua51.dll" "$(xrBinDir)"</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>call "$(ProjectDir)msvcbuild.bat"
+xcopy /Y /I "$(ProjectDir)lua51.lib" "$(xrLibDir)"
+xcopy /Y /I "$(ProjectDir)lua51.dll" "$(xrBinDir)"</NMakeReBuildCommandLine>
+    <NMakeOutput>$(xrBinDir)lua51.dll</NMakeOutput>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">
     <NMakePreprocessorDefinitions>WIN32;_DEBUG;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>

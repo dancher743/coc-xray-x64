@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 - Added engine version logging to `xrCore`
 - Added debug symbols (`.pdb`) generation for `Release` to simplify crash dump analysis
 - Made revision of main files in the folders: `xrEngine`, `xrCore`, `xrServerEntities`, `xrGame`, `xrSound`, `Layers`, `xrParticles`, `xrPhysics`, `xrCDB`
+- Replaced LuaJIT 2.0.4 with 2.1.0-beta3 with GC64 enabled (from [OpenXRay LuaJIT](https://github.com/OpenXRay/LuaJIT)) to fix Lua out-of-memory crashes on x64
 
 ### Improvements
 - Corrected the reading of vector from `user.ltx`
