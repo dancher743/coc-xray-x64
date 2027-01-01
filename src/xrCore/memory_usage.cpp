@@ -39,29 +39,19 @@ XRCORE_API void log_vminfo()
 
 size_t xrMemory::mem_usage()
 {
-    _HEAPINFO hinfo = {};
-    int status;
+    PROCESS_HEAP_ENTRY entry = {};
     size_t bytesUsed = 0;
-    while ((status = _heapwalk(&hinfo)) == _HEAPOK)
+    HANDLE heap = GetProcessHeap();
+
+    if (!HeapLock(heap))
+        return 0;
+
+    while (HeapWalk(heap, &entry))
     {
-        if (hinfo._useflag == _USEDENTRY)
-            bytesUsed += hinfo._size;
+        if (entry.wFlags & PROCESS_HEAP_ENTRY_BUSY)
+            bytesUsed += entry.cbData;
     }
-    switch (status)
-    {
-    case _HEAPEMPTY:
-        break;
-    case _HEAPEND:
-        break;
-    case _HEAPBADPTR:
-        FATAL("bad pointer to heap");
-        break;
-    case _HEAPBADBEGIN:
-        FATAL("bad start of heap");
-        break;
-    case _HEAPBADNODE:
-        FATAL("bad node in heap");
-        break;
-    }
+
+    HeapUnlock(heap);
     return bytesUsed;
 }
