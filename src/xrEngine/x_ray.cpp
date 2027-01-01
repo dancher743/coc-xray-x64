@@ -315,7 +315,7 @@ void destroyConsole()
 
 void destroyEngine()
 {
-    Device.Destroy();
+    destroyInput();	Device.Destroy();
     Engine.Destroy();
 }
 
@@ -397,7 +397,7 @@ void Startup()
 
     // Destroying
     //. destroySound();
-    destroyInput();
+
 
     if (!g_bBenchmark && !g_SASH.IsRunning())
         destroySettings();

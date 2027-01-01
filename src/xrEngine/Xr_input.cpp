@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #pragma hdrstop
 
 #include "xr_input.h"
@@ -103,15 +103,18 @@ CInput::~CInput(void)
     //_______________________
 
     // Unacquire and release the device's interfaces
+    const bool bWindowValid = (RDEVICE.m_hWnd && IsWindow(RDEVICE.m_hWnd));
     if (pMouse)
     {
-        pMouse->Unacquire();
+        if (bWindowValid)
+            pMouse->Unacquire();
         _RELEASE(pMouse);
     }
 
     if (pKeyboard)
     {
-        pKeyboard->Unacquire();
+        if (bWindowValid)
+            pKeyboard->Unacquire();
         _RELEASE(pKeyboard);
     }
 
@@ -589,6 +592,8 @@ void CInput::OnAppDeactivate(void)
 
 void CInput::OnFrame(void)
 {
+	if (!RDEVICE.m_hWnd || !IsWindow(RDEVICE.m_hWnd))
+		return;
     RDEVICE.Statistic->Input.Begin();
     dwCurTime = RDEVICE.TimerAsync_MMT();
     if (pKeyboard) KeyUpdate();
@@ -606,12 +611,14 @@ IInputReceiver* CInput::CurrentIR()
 
 void CInput::unacquire()
 {
-    pKeyboard->Unacquire();
-    pMouse->Unacquire();
+	if (pKeyboard) pKeyboard->Unacquire();
+	if (pMouse) pMouse->Unacquire();
 }
 
 void CInput::acquire(const bool& exclusive)
 {
+	if (!RDEVICE.m_hWnd || !IsWindow(RDEVICE.m_hWnd))
+		return;
     pKeyboard->SetCooperativeLevel(
 #ifdef INGAME_EDITOR
         Device.editor() ? Device.editor()->main_handle() :

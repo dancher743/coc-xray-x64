@@ -58,6 +58,7 @@ All notable changes to this project will be documented in this file.
 - Fixed a memory access violation in `ISpatial_NODE::_remove` function during level unload
 - Fixed crash in `dxgi.dll` on exit in DX10/DX11 renderers
 - Fixed false-positive "bad node in heap" crash by replacing `_heapwalk` with WinAPI HeapWalk
+- Fixed a `dinput8.dll` crash on game exit caused by releasing DirectInput devices after window destruction
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations
