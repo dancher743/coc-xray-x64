@@ -93,11 +93,11 @@ void clean_game_globals()
 		
 		InventoryUtilities::DestroyShaders				();
 	}
-	CCharacterInfo::DeleteSharedData				();
-	CCharacterInfo::DeleteIdToIndexData				();
-	
 	CSpecificCharacter::DeleteSharedData			();
 	CSpecificCharacter::DeleteIdToIndexData			();
+
+	CCharacterInfo::DeleteSharedData				();
+	CCharacterInfo::DeleteIdToIndexData				();
 
 	CHARACTER_COMMUNITY::DeleteIdToIndexData		();
 	CHARACTER_RANK::DeleteIdToIndexData				();

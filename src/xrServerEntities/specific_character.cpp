@@ -4,7 +4,7 @@
 #ifdef  XRGAME_EXPORTS
 #include "PhraseDialog.h"
 #include "string_table.h"
-
+#endif
 
 SSpecificCharacterData::SSpecificCharacterData()
 {
@@ -32,8 +32,6 @@ SSpecificCharacterData::SSpecificCharacterData()
 SSpecificCharacterData::~SSpecificCharacterData()
 {
 }
-
-#endif
 
 CSpecificCharacter::CSpecificCharacter()
 {

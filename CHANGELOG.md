@@ -59,6 +59,7 @@ All notable changes to this project will be documented in this file.
 - Fixed crash in `dxgi.dll` on exit in DX10/DX11 renderers
 - Fixed false-positive "bad node in heap" crash by replacing `_heapwalk` with WinAPI HeapWalk
 - Fixed a `dinput8.dll` crash on game exit caused by releasing DirectInput devices after window destruction
+- Fixed crash on game exit caused by `SSpecificCharacterData` memory corruption
 
 ### Optimization
 - Optimized particle destruction by avoiding temporary stack allocations

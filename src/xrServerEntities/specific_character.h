@@ -11,11 +11,9 @@
 #include "xml_str_id_loader.h"
 
 
-#ifdef XRGAME_EXPORTS
-
-#include "PhraseDialogDefs.h"
 #include "character_community.h"
-
+#ifdef XRGAME_EXPORTS
+#include "PhraseDialogDefs.h"
 #endif
 
 
@@ -24,9 +22,6 @@
 //////////////////////////////////////////////////////////////////////////
 struct SSpecificCharacterData : CSharedResource
 {
-
-#ifdef  XRGAME_EXPORTS
-
 	SSpecificCharacterData ();
 	virtual ~SSpecificCharacterData ();
 
@@ -47,24 +42,21 @@ struct SSpecificCharacterData : CSharedResource
 	bool		m_upgrade_mechanic;
 
 	xr_string	m_critical_wound_weights;
-#endif
 	shared_str	m_terrain_sect;
 
 	//имя модели
 	xr_string m_sVisual;
 
-#ifdef  XRGAME_EXPORTS
 	
 	//начальный диалог
 	shared_str					m_StartDialog;
 	//диалоги актера, которые будут доступны только при встрече с данным персонажем
-	DIALOG_ID_VECTOR			m_ActorDialogs;
+	xr_vector<shared_str>			m_ActorDialogs;
 
 	shared_str					m_icon_name;
 	//команда 
 	CHARACTER_COMMUNITY			m_Community;
 
-#endif
 	
 	//ранг
 	CHARACTER_RANK_VALUE		m_Rank;
@@ -81,14 +73,12 @@ struct SSpecificCharacterData : CSharedResource
 	bool m_bNoRandom;
 	//если персонаж является заданым по умолчанию для своей команды
 	bool m_bDefaultForCommunity;
-#ifdef  XRGAME_EXPORTS
 	struct SMoneyDef{
 		u32				min_money;
 		u32				max_money;
 		bool			inf_money;
 	};
 	SMoneyDef			money_def;
-#endif
 };
 
 class CInventoryOwner;
